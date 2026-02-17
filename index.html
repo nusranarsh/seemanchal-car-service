@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Seemanchal Car Service</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+margin:0;
+font-family: 'Segoe UI', sans-serif;
+background:#f5f7fa;
+}
+
+/* NAVBAR */
+nav{
+background:#0f2027;
+color:white;
+display:flex;
+justify-content:space-between;
+padding:15px 30px;
+position:sticky;
+top:0;
+}
+
+nav h2{
+margin:0;
+color:#00ffd5;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin-left:20px;
+}
+
+/* HERO SECTION */
+.hero{
+background:linear-gradient(to right,#0f2027,#203a43,#2c5364);
+color:white;
+text-align:center;
+padding:80px 20px;
+}
+
+.hero h1{
+font-size:40px;
+margin-bottom:10px;
+}
+
+.hero button{
+padding:12px 25px;
+background:#00ffd5;
+border:none;
+font-weight:bold;
+cursor:pointer;
+}
+
+/* SLIDER */
+.slider{
+width:100%;
+height:400px;
+overflow:hidden;
+}
+
+.slides{
+display:flex;
+width:500%;
+animation:slide 20s infinite;
+}
+
+.slides img{
+width:100%;
+height:400px;
+object-fit:cover;
+}
+
+@keyframes slide{
+0%{margin-left:0%;}
+20%{margin-left:0%;}
+25%{margin-left:-100%;}
+45%{margin-left:-100%;}
+50%{margin-left:-200%;}
+70%{margin-left:-200%;}
+75%{margin-left:-300%;}
+95%{margin-left:-300%;}
+100%{margin-left:-400%;}
+}
+
+/* SERVICES */
+.services{
+padding:50px 20px;
+text-align:center;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.card{
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+}
+
+/* BOOKING */
+.booking{
+background:#203a43;
+color:white;
+padding:40px 20px;
+text-align:center;
+}
+
+.booking input, .booking textarea{
+width:90%;
+padding:10px;
+margin:10px;
+}
+
+.booking button{
+padding:10px 20px;
+background:#00ffd5;
+border:none;
+font-weight:bold;
+}
+
+/* ADMIN */
+.admin{
+padding:40px;
+text-align:center;
+display:none;
+background:#eee;
+}
+
+.admin input{
+padding:10px;
+margin:10px;
+}
+
+/* FOOTER */
+footer{
+background:#0f2027;
+color:white;
+text-align:center;
+padding:20px;
+}
+
+</style>
+</head>
+<body>
+
+<nav>
+<h2>Seemanchal Car Service</h2>
+<div>
+<a href="#">Home</a>
+<a href="#">Services</a>
+<a href="#">Contact</a>
+<a href="#" onclick="showAdmin()">Admin</a>
+</div>
+</nav>
+
+<div class="hero">
+<h1>Welcome to Seemanchal Car Service</h1>
+<p>Opposite Marwari College, Kishanganj</p>
+<button onclick="alert('Call Now: 9000000000')">Call Now</button>
+</div>
+
+<div class="slider">
+<div class="slides">
+<img src="https://images.unsplash.com/photo-1581091870627-3f3c9c0f9f98">
+<img src="https://images.unsplash.com/photo-1605559424843-9e4c2286c3f2">
+<img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e">
+<img src="https://images.unsplash.com/photo-1625047509168-a7026f36de04">
+<img src="https://images.unsplash.com/photo-1580273916550-e323be2ae537">
+</div>
+</div>
+
+<section class="services">
+<h2>Our Services</h2>
+<div class="cards">
+<div class="card"><h3>Engine Repair</h3><p>Professional engine diagnostics and repair.</p></div>
+<div class="card"><h3>AC Service</h3><p>Complete air conditioning repair & refill.</p></div>
+<div class="card"><h3>Brake Service</h3><p>Safe and reliable brake maintenance.</p></div>
+<div class="card"><h3>Full Car Service</h3><p>Complete inspection and servicing.</p></div>
+</div>
+</section>
+
+<section class="booking">
+<h2>Book Your Service</h2>
+<input type="text" placeholder="Your Name">
+<input type="tel" placeholder="Mobile Number">
+<textarea placeholder="Describe Problem"></textarea><br>
+<button>Submit</button>
+</section>
+
+<section class="admin" id="adminPanel">
+<h2>Admin Login</h2>
+<input type="text" id="user" placeholder="Username">
+<input type="password" id="pass" placeholder="Password">
+<button onclick="login()">Login</button>
+<p id="loginResult"></p>
+</section>
+
+<footer>
+© 2026 Seemanchal Car Service | Premium Smart Design
+</footer>
+
+<script>
+
+function showAdmin(){
+document.getElementById("adminPanel").style.display="block";
+}
+
+function login(){
+let u=document.getElementById("user").value;
+let p=document.getElementById("pass").value;
+
+if(u==="admin" && p==="1234"){
+document.getElementById("loginResult").innerHTML="Login Successful";
+}else{
+document.getElementById("loginResult").innerHTML="Wrong Details";
+}
+}
+
+</script>
+
+</body>
+</html>
